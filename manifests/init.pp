@@ -68,20 +68,20 @@ chown 100 ${datadir}/certs/cert ${datadir}/certs/key
     ]
 
     file { $wstep_cert_file:
-      ensure   => file,
-      contents => $wstep_cert,
-      owner    => 'root',
-      group    => 'root',
-      mode     => '0644',
+      ensure  => file,
+      content => $wstep_cert,
+      owner   => 'root',
+      group   => 'root',
+      mode    => '0644',
     }
 
     -> file { $wstep_key_file:
-      ensure   => file,
-      contents => $wstep_key,
-      owner    => 'root',
-      group    => 'root',
-      mode     => '0644',
-      before   => Docker::Container['fleet'],
+      ensure  => file,
+      content => $wstep_key,
+      owner   => 'root',
+      group   => 'root',
+      mode    => '0644',
+      before  => Docker::Container['fleet'],
     }
   } else {
     $windows_args = []
