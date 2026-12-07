@@ -59,15 +59,12 @@ chown 100 ${datadir}/certs/cert ${datadir}/certs/key
   ]
 
   if $wstep_cert and $wstep_key {
-    $wstep_cert_file = "${datadir}/certs/windows.crt"
-    $wstep_key_file = "${datadir}/certs/windows.key"
-
     $windows_args = [
-      "-e FLEET_MDM_WINDOWS_WSTEP_IDENTITY_CERT=${wstep_cert_file}",
-      "-e FLEET_MDM_WINDOWS_WSTEP_IDENTITY_KEY=${wstep_key_file}",
+      '-e FLEET_MDM_WINDOWS_WSTEP_IDENTITY_CERT=/certs/windows.crt',
+      '-e FLEET_MDM_WINDOWS_WSTEP_IDENTITY_KEY=/certs/windows.key',
     ]
 
-    file { $wstep_cert_file:
+    file { "${datadir}/certs/windows.crt":
       ensure  => file,
       content => $wstep_cert,
       owner   => 'root',
@@ -75,7 +72,7 @@ chown 100 ${datadir}/certs/cert ${datadir}/certs/key
       mode    => '0644',
     }
 
-    -> file { $wstep_key_file:
+    -> file { "${datadir}/certs/windows.key":
       ensure  => file,
       content => $wstep_key,
       owner   => 'root',
