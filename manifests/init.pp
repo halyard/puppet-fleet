@@ -83,7 +83,7 @@ chown 100 ${datadir}/certs/cert ${datadir}/certs/key
   } else {
     $windows_args = []
 
-    file { [$wstep_cert_file, $wstep_key_file]:
+    file { ["${datadir}/certs/windows.crt", "${datadir}/certs/windows.key"]:
       ensure => absent,
     }
   }
